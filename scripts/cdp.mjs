@@ -14,7 +14,7 @@ if (cmd === 'targets') {
   for (const t of targets) console.log(t.type, t.url, t.title);
   process.exit(0);
 }
-const page = targets.find((t) => t.type === 'page' && t.url.includes('calendar.notion.so'));
+const page = targets.find((t) => t.type === 'page' && /calendar\.notion\.(so|com)/.test(t.url));
 if (!page) throw new Error('No calendar.notion.so page open (logged in yet?)');
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise((r) => (ws.onopen = r));
